@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c"></canvas>
+<script src="art.js"></script>
 <script>
 // Kinetik lyric video motoru. window.DATA (prepare.py çıktısı) ve window.CFG ile çalışır.
 const W = 1080, H = 1920;
 const D = window.DATA, C = Object.assign({
   accent: [255, 196, 64], tint: [40, 70, 160], tint2: [150, 40, 60],
-  artist: '', title: '', font: '"Inter Display", Inter, sans-serif'
+  artist: '', title: '', art: null, textY: 940, maxSize: 230, maxW: 830, artY: 790, artScale: 1.2, font: '"Inter Display", Inter, sans-serif'
 }, window.CFG || {});
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const G = cv.getContext('2d');
@@ -42,7 +43,7 @@ for (let k = 0; k < LINES.length - 1; k++) if (!orig[k] && orig[k + 1] && LINES[
 const inChorus = t => CH.some(([a, b]) => t >= a - 0.3 && t <= b + 0.6);
 
 // --- satır yerleşimi: kelimeleri genişliği dolduran sıralara diz
-const MAXW = 830;
+const MAXW = C.maxW;
 function layout(line) {
   if (line._lay) return line._lay;
   const ctx = G; const rows = []; let cur = [];
@@ -56,7 +57,7 @@ function layout(line) {
   if (cur.length) rows.push(cur);
   const out = []; let y = 0;
   for (const r of rows) {
-    let size = 100; const wd = meas(r, 100); size = clamp(100 * MAXW / wd, 74, 230);
+    let size = 100; const wd = meas(r, 100); size = clamp(100 * MAXW / wd, 64, C.maxSize);
     if (r.length === 1 && r[0].w.length <= 3) size = Math.min(size, 190);
     G.font = `900 ${size}px ${C.font}`;
     const total = G.measureText(r.map(w => w.w).join(' ')).width, sp = G.measureText(' ').width;
@@ -96,7 +97,7 @@ function background(t, en, ch) {
 
 // --- yazı
 function drawLine(line, t, alpha, dy, blur, scale) {
-  const L = layout(line), cy = 940 + dy;
+  const L = layout(line), cy = C.textY + dy;
   G.save(); G.globalAlpha = alpha; if (blur > 0.3) G.filter = `blur(${blur}px)`;
   G.translate(W / 2, cy); G.scale(scale, scale); G.translate(-W / 2, 0);
   G.textBaseline = 'alphabetic';
@@ -148,6 +149,20 @@ function drawLyrics(t) {
   drawLine(L, t, tin * (1 - tout), (1 - tin) * 160 - tout * 200, (1 - tin) * 12 + tout * 12, lerp(0.92, 1, tin));
 }
 
+
+// --- neon çizim katmanı: C.art[i] = satır i başladığında çizilecek motif
+const ARTS = [];
+if (C.art) LINES.forEach((l, i) => { const a = C.art[l.i]; if (a) ARTS.push({ name: a.name || a, s: l.s - 0.15, col: a.col, chorus: l.chorus }); });
+function drawArt(t, ch) {
+  let k = -1; for (let i = 0; i < ARTS.length; i++) if (t >= ARTS[i].s) k = i;
+  if (k < 0) return;
+  const cur = ARTS[k], prev = ARTS[k - 1];
+  const sw = (t - cur.s) / 0.28;
+  if (prev && sw < 1) { ART.draw(G, prev.name, 1, t - prev.s, W / 2, C.artY - 30 * sw, C.artScale * (1 + 0.1 * sw), 1 - ease(sw), prev.col); }
+  const p = (t - cur.s) / 0.95, pulse = 1 + 0.03 * beatPulse(t, 8) * (ch ? 1.5 : 0.7);
+  ART.draw(G, cur.name, p, t - cur.s, W / 2, C.artY, C.artScale * pulse, ease(sw * 1.2), cur.col);
+}
+
 function header(t) {
   if (!C.title) return;
   G.save(); G.textAlign = 'center'; G.font = `600 30px Inter, sans-serif`; G.letterSpacing = '10px';
@@ -175,6 +190,7 @@ function render(t) {
   G.save(); G.translate(W / 2 + Math.sin(t * 83) * sh, H / 2 + Math.cos(t * 71) * sh); G.scale(z, z); G.translate(-W / 2, -H / 2);
   background(t, en, ch);
   intro(t);
+  drawArt(t, ch);
   drawLyrics(t);
   G.restore();
   header(t);
