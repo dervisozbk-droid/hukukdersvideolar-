@@ -25,6 +25,7 @@ function hit(t) { let m = 0; for (let k = 0; k < 12; k++) m = Math.max(m, env(D.
 function beatPulse(t, dec = 7) { let last = -9; for (const b of D.beats) { if (b <= t) last = b; else break; } return Math.exp(-(t - last) * dec); }
 
 // --- satırlar
+D.words.forEach(w => w.w = w.w.toLocaleUpperCase('tr'));
 const LINES = D.lines.map((txt, i) => {
   const ws = D.words.filter(w => w.line === i);
   return { i, txt, ws, s: ws.length ? ws[0].s : 0, e: ws.length ? ws[ws.length - 1].e : 0 };
@@ -35,10 +36,13 @@ const counts = {}; LINES.forEach(l => { const k = normTxt(l.txt); counts[k] = (c
 LINES.forEach(l => l.chorus = counts[normTxt(l.txt)] > 1);
 // nakarat bölgeleri (ardışık nakarat satırları)
 const CH = []; LINES.forEach(l => { if (!l.chorus) return; const last = CH[CH.length - 1]; if (last && l.s - last[1] < 2.5) last[1] = l.e; else CH.push([l.s, l.e]); });
+// nakarattan hemen önce gelen satır da nakarata dahil
+const orig = LINES.map(l => l.chorus);
+for (let k = 0; k < LINES.length - 1; k++) if (!orig[k] && orig[k + 1] && LINES[k + 1].s - LINES[k].e < 1.2) { LINES[k].chorus = true; CH.forEach(c => { if (Math.abs(c[0] - LINES[k + 1].s) < 0.01) c[0] = LINES[k].s; }); }
 const inChorus = t => CH.some(([a, b]) => t >= a - 0.3 && t <= b + 0.6);
 
 // --- satır yerleşimi: kelimeleri genişliği dolduran sıralara diz
-const MAXW = 920;
+const MAXW = 830;
 function layout(line) {
   if (line._lay) return line._lay;
   const ctx = G; const rows = []; let cur = [];
@@ -104,7 +108,7 @@ function drawLine(line, t, alpha, dy, blur, scale) {
       if (!said) { // henüz söylenmedi: silik kontur
         G.lineWidth = 2; G.strokeStyle = 'rgba(255,255,255,0.13)'; G.strokeText(w.w, x, y); continue;
       }
-      const pop = active ? eBack(k) : 1, s = lerp(1.25, 1, clamp(pop));
+      const pop = active ? eBack(k) : 1, s = lerp(1.14, 1, clamp(pop));
       const isAcc = line.chorus || (w.e - w.s > 0.9);
       const col = isAcc ? C.accent : [255, 255, 255];
       G.save(); G.translate(x + it.wd / 2, y - row.size * 0.33); G.scale(s, s); G.translate(-(x + it.wd / 2), -(y - row.size * 0.33));
