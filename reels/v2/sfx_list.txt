@@ -1,0 +1,21 @@
+shutter|Vintage polaroid camera shutter click followed by photo ejecting whirr|2.5
+crackle|Warm vinyl record crackle and soft nostalgic room tone, no music|12
+neon|Neon sign flickering on with electric buzz and hum|3
+keys|Set of metal keys jingling and placed into a palm|1.5
+thunder1|Massive close thunder crack with deep cinematic rumble|5
+thunder2|Distant rolling thunder rumble, cinematic|5
+rain|Heavy rain pouring on city street at night, steady ambience, no thunder|22
+car|Luxury car door closing in rain then engine starting and driving away|4
+crows|Flock of crows cawing and wings flapping as they fly away|3
+shutter_slam|Heavy metal roller shutter slamming down hard, loud metallic impact|2.5
+sparks|Electrical short circuit with sparks crackling and neon tube popping|2
+train_leave|Passenger train horn and train departing from station at night|5
+underwater|Deep underwater ambience with low whale-like drone and bubbles, ominous|4
+heartbeat|Slow heavy heartbeat, deep cinematic, accelerating slightly|3
+riser|Reverse cinematic whoosh riser building tension|2
+glass|Large glass mirror shattering in slow motion with shards falling, cinematic|4
+whoosh|Fast cinematic whoosh transition swish|1
+impact|Deep cinematic boom impact hit with sub bass|3
+footsteps|Footsteps running fast on wet pavement in the rain, splashing puddles|5
+train_arrive|Train arriving at platform with brakes squealing and steam hiss|5
+doves|Flock of doves taking off with wings fluttering|3
