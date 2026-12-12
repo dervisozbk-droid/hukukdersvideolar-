@@ -59,8 +59,8 @@ const whiteText = (col = '#fbf4ea', glowc = 'rgba(0,0,0,0.85)') => (c, s, x, y, 
 function m_stage(ctx, t, lt, len) {
   ctx.fillStyle = '#0c0406'; ctx.fillRect(0, 0, W, H);
   curtains(ctx, t, 1);
-  marquee(ctx, t, 120, 340, 840, 380);
-  const ny = words(ctx, [0], t, { font: `400 62px ${F.neon}`, x: 540, y: 440, maxW: 760, lh: 70, lead: 0.05, rd: 0.12 }, (c, s, x, y, k, i, w, ww) => neonWord(c, s, x, y, k, ww, 70, [255, 220, 150], t, i));
+  marquee(ctx, t, 120, 560, 840, 380);
+  const ny = words(ctx, [0], t, { font: `400 62px ${F.neon}`, x: 540, y: 660, maxW: 760, lh: 70, lead: 0.05, rd: 0.12 }, (c, s, x, y, k, i, w, ww) => neonWord(c, s, x, y, k, ww, 70, [255, 220, 150], t, i));
   words(ctx, [1], t, { font: `400 62px ${F.neon}`, x: 540, y: ny + 14, maxW: 760, lh: 70, lead: 0.05, rd: 0.12 }, (c, s, x, y, k, i, w, ww) => neonWord(c, s, x, y, k, ww, 62, [255, 90, 90], t, i + 6));
   stageFloor(ctx);
   spot(ctx, 540, GY + 80, 520, t);
