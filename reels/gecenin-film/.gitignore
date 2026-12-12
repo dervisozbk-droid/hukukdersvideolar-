@@ -1,0 +1,6 @@
+assets/song.wav
+out/
+stills/
+*.mp4
+*.jpg
+events.json

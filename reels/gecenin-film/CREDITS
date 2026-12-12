@@ -1,0 +1,20 @@
+Gecenin Bir Vakti — silhouette film (1080x1920, 30 fps)
+
+Music
+- "Gecenin Bir Vakti", Sansar Salvo. Provided by the user; all rights belong to its owners.
+  The audio file is not included in this folder (assets/song.wav is ignored by git).
+
+Picture
+- Drawn entirely in code: people.js (silhouette rig), film.js (shots and timeline).
+- sky.js: the Silhouette Rhythm sky/water/compositing shader from the Lemo-Opuscar library
+  (github.com/lemomo-ai/lemo-opuscar, styles/silhouette-rhythm/demo/sky.js).
+  MIT License, Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab (licence text: LICENSE-MIT-sky.txt).
+
+Fonts (SIL Open Font License 1.1, licence texts in fonts/)
+- Anton, by Vernon Adams: fonts/Anton.ttf, fonts/OFL-Anton.txt
+- Barlow Condensed SemiBold, by Jeremy Tribby: fonts/Barlow.ttf, fonts/OFL-BarlowCondensed.txt
+  Source: github.com/google/fonts (ofl/anton, ofl/barlowcondensed)
+
+Sound effects
+- All synthesised procedurally in mix.py with numpy/scipy and the Lemo-Opuscar core/audio/sfx.py helpers.
+  No third-party samples.
