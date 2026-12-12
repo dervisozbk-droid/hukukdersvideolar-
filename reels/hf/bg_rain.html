@@ -1,0 +1,111 @@
+<template>
+<style>
+#root { position:absolute; inset:0; }
+#bg-c { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+</style>
+<div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+  <canvas id="bg-c" width="1080" height="1920"></canvas>
+</div>
+<script>
+(function(){
+const CFG = __CFG__;
+const W = 1080, H = 1920;
+const cv = document.getElementById('bg-c'), g = cv.getContext('2d');
+function rnd(s){ return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const R = rnd(11);
+// bulanık şehir ışıkları
+const LIGHTS = [];
+for (let i=0;i<78;i++) {
+  const k = R();
+  const col = k < 0.62 ? [110,165,230] : k < 0.86 ? [215,232,255] : [255,190,110];
+  LIGHTS.push({ x:R()*W, y:200+R()*1500, r:18+R()*60, col, a:0.25+R()*0.5, sp:(R()-0.5)*6, ph:R()*7, tw:0.5+R()*1.5 });
+}
+// camdaki damlalar
+const DROPS = [];
+for (let i=0;i<190;i++) DROPS.push({ x:R()*W, y:R()*H, r:2.5+Math.pow(R(),2.2)*13, ph:R()*7 });
+const STREAKS = [];
+for (let i=0;i<16;i++) STREAKS.push({ x:40+R()*1000, y0:R()*H, sp:70+R()*190, r:5+R()*6, wob:R()*7 });
+const NOISE = (()=>{ const c=document.createElement('canvas'); c.width=360; c.height=640; const x=c.getContext('2d'); const d=x.createImageData(360,640); const r=rnd(5);
+  for (let i=0;i<d.data.length;i+=4){ const v=128+(r()-0.5)*150; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; } x.putImageData(d,0,0); return c; })();
+
+function keyed(arr, t, def) {
+  if (!arr.length) return def;
+  if (t <= arr[0][0]) return arr[0][1];
+  for (let i=1;i<arr.length;i++) if (t < arr[i][0]) { const a=arr[i-1], b=arr[i], k=(t-a[0])/(b[0]-a[0]); const e=k*k*(3-2*k); return a[1]+(b[1]-a[1])*e; }
+  return arr[arr.length-1][1];
+}
+function energy(t){ const i=Math.floor(t*25); return CFG.rms[clamp(i,0,CFG.rms.length-1)] || 0; }
+function flash(t){ let v=0; for (const f of CFG.flashes){ const d=t-f; if (d>=0 && d<1.2) v=Math.max(v, Math.exp(-d*7) + (d>0.18? Math.exp(-(d-0.18)*9)*0.6:0)); } return clamp(v); }
+
+function renderAt(t) {
+  const f = keyed(CFG.focus, t, 0);      // 0 bulanık .. 1 net
+  const warm = keyed(CFG.warm || [], t, 0);
+  const en = energy(t), fl = flash(t);
+  const push = 1 + 0.06 * (t / CFG.dur);
+  g.setTransform(1,0,0,1,0,0);
+  const gr = g.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0, '#040912'); gr.addColorStop(0.55, '#0a1a30'); gr.addColorStop(1, '#050b16');
+  g.fillStyle = gr; g.fillRect(0,0,W,H);
+  g.translate(W/2, H/2); g.scale(push, push); g.translate(-W/2, -H/2);
+  // ışıklar
+  g.globalCompositeOperation = 'lighter';
+  for (const L of LIGHTS) {
+    const x = L.x + Math.sin(t*0.15 + L.ph)*18 + L.sp*t, y = L.y + Math.cos(t*0.11 + L.ph)*10;
+    const blur = 1 - f;
+    const r = L.r * (0.45 + 1.25*blur);
+    const tw = 0.75 + 0.25*Math.sin(t*L.tw + L.ph);
+    let col = L.col; if (warm > 0 && L.col[0] < 200) col = [col[0]+(255-col[0])*warm*0.7, col[1]+(190-col[1])*warm*0.7, col[2]+(120-col[2])*warm*0.7];
+    const a = L.a * tw * (0.55 + 0.45*f + en*0.35);
+    const rg = g.createRadialGradient(x,y,0,x,y,r);
+    const inner = 0.15 + 0.6*f;
+    rg.addColorStop(0, `rgba(${col[0]|0},${col[1]|0},${col[2]|0},${a})`);
+    rg.addColorStop(inner, `rgba(${col[0]|0},${col[1]|0},${col[2]|0},${a*0.75})`);
+    rg.addColorStop(Math.min(0.99, inner+0.12+0.25*blur), `rgba(${col[0]|0},${col[1]|0},${col[2]|0},${a*0.12})`);
+    rg.addColorStop(1, `rgba(${col[0]|0},${col[1]|0},${col[2]|0},0)`);
+    g.fillStyle = rg; g.fillRect(x-r,y-r,2*r,2*r);
+  }
+  g.globalCompositeOperation = 'source-over';
+  // buğu
+  const fog = g.createRadialGradient(W/2,H*0.45,200,W/2,H*0.45,1100);
+  fog.addColorStop(0,'rgba(120,150,190,0.04)'); fog.addColorStop(1,'rgba(150,170,200,0.16)');
+  g.fillStyle = fog; g.fillRect(0,0,W,H);
+  // damlalar
+  for (const d of DROPS) {
+    const x = d.x, y = d.y + Math.sin(t*0.3+d.ph)*1.2, r = d.r;
+    const dg = g.createRadialGradient(x - r*0.25, y - r*0.3, r*0.1, x, y, r);
+    dg.addColorStop(0, 'rgba(210,230,255,0.22)'); dg.addColorStop(0.7, 'rgba(120,150,190,0.08)'); dg.addColorStop(1, 'rgba(5,10,20,0.35)');
+    g.fillStyle = dg; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.arc(x - r*0.35, y - r*0.38, Math.max(0.8, r*0.18), 0, 7); g.fill();
+  }
+  // süzülen damlalar ve izleri
+  for (const s of STREAKS) {
+    const y = (s.y0 + t*s.sp) % (H+400) - 200, x = s.x + Math.sin(y*0.012 + s.wob)*6;
+    const tg = g.createLinearGradient(x, y-260, x, y);
+    tg.addColorStop(0,'rgba(180,205,240,0)'); tg.addColorStop(1,'rgba(180,205,240,0.22)');
+    g.strokeStyle = tg; g.lineWidth = s.r*0.9; g.lineCap='round';
+    g.beginPath(); g.moveTo(x - Math.sin((y-260)*0.012+s.wob)*6 + Math.sin((y-260)*0.012 + s.wob)*6, y-260); g.lineTo(x, y); g.stroke();
+    const dg = g.createRadialGradient(x - s.r*0.3, y - s.r*0.3, 1, x, y, s.r*1.3);
+    dg.addColorStop(0,'rgba(230,240,255,0.5)'); dg.addColorStop(1,'rgba(20,30,50,0.4)');
+    g.fillStyle = dg; g.beginPath(); g.ellipse(x, y, s.r, s.r*1.3, 0, 0, 7); g.fill();
+  }
+  g.setTransform(1,0,0,1,0,0);
+  // şimşek
+  if (fl > 0.01) { g.fillStyle = `rgba(200,215,255,${0.38*fl})`; g.fillRect(0,0,W,H); }
+  // vinyet
+  const vg = g.createRadialGradient(W/2,H/2,H*0.25,W/2,H/2,H*0.72);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.78)');
+  g.fillStyle = vg; g.fillRect(0,0,W,H);
+  // gren
+  g.globalAlpha = 0.07; g.globalCompositeOperation = 'overlay';
+  const fr = Math.floor(t*24);
+  g.drawImage(NOISE, -((fr*97)%120), -((fr*61)%120), W+120, H+120);
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+window.addEventListener('hf-seek', e => renderAt(e.detail.time));
+renderAt(0);
+window.__timelines = window.__timelines || {};
+window.__timelines["bg"] = gsap.timeline({ paused:true });
+})();
+</script>
+</template>

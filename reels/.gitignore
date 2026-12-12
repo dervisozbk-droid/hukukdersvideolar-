@@ -1,3 +1,10 @@
 *.mp4
 *.mp3
 *.png
+.*hf-transaction*/
+work-*/
+**/.hyperframes/
+**/node_modules/
+hf/*/assets/song.mp3
+hf/songs/
+hf/gorduklerime/

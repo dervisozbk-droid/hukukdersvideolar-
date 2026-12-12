@@ -1,0 +1,29 @@
+<template>
+<style>
+#root { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+#leak2-l { position:absolute; inset:-16%; opacity:0; mix-blend-mode:screen; }
+#leak2-l .ly { position:absolute; inset:-20%; }
+#leak2-l .a { background: radial-gradient(ellipse 60% 70% at 12% 40%, rgb(255 241 197 / 92%), transparent 45%), radial-gradient(ellipse 80% 90% at 24% 54%, rgb(255 126 57 / 78%), transparent 66%); filter: blur(30px); }
+#leak2-l .r { background: radial-gradient(ellipse 70% 60% at 82% 30%, rgb(255 79 61 / 72%), rgb(255 44 92 / 28%) 48%, transparent 76%); filter: blur(40px); }
+#leak2-l .g { background: linear-gradient(160deg, transparent 24%, rgb(255 144 62 / 30%) 40%, rgb(255 247 205 / 72%) 51%, rgb(255 124 48 / 22%) 62%, transparent 78%); filter: blur(24px); }
+</style>
+<div id="root" data-composition-id="leak2" data-width="1080" data-height="1920">
+  <div id="leak2-l"><div class="ly a"></div><div class="ly r"></div><div class="ly g"></div></div>
+</div>
+<script>
+(function(){
+  const d = 4.2;
+  const L = document.getElementById("leak2-l");
+  const tl = gsap.timeline({ paused:true });
+  tl.to({}, { duration:d, ease:"none" }, 0);
+  tl.fromTo(L, { opacity:0 }, { opacity:0.85, duration:d*0.25, ease:"sine.out" }, d*0.05);
+  tl.to(L, { opacity:0.4, duration:d*0.2, ease:"sine.inOut" }, d*0.4);
+  tl.to(L, { opacity:0, duration:d*0.3, ease:"sine.in" }, d*0.66);
+  tl.fromTo("#leak2-l .a", { xPercent:-20, scale:0.92, rotation:-4 }, { xPercent:18, scale:1.1, rotation:2, duration:d, ease:"sine.inOut" }, 0);
+  tl.fromTo("#leak2-l .r", { xPercent:20, yPercent:-8, scale:1.08 }, { xPercent:-16, yPercent:8, scale:0.94, duration:d, ease:"sine.inOut" }, 0);
+  tl.fromTo("#leak2-l .g", { xPercent:-28, rotation:-6 }, { xPercent:24, rotation:4, duration:d, ease:"sine.inOut" }, 0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["leak2"] = tl;
+})();
+</script>
+</template>
