@@ -22,7 +22,7 @@ core = core.replace("  if (type === 'F' || type === 'B') {",
     ctx.strokeStyle = 'rgba(230,225,215,0.85)'; ctx.lineWidth = Math.max(2, s * 0.005);
     ctx.beginPath(); ctx.moveTo(hc[0] + f * headR * 0.5, hc[1] + headR * 1.0); ctx.lineTo(hc[0] + f * headR * 0.55, hc[1] + headR * 2.1); ctx.moveTo(hc[0] + f * headR * 0.2, hc[1] + headR * 1.1); ctx.lineTo(hc[0] + f * headR * 0.22, hc[1] + headR * 2.2); ctx.stroke();
   }
-  if (type === 'F' || type === 'B') {""")
+  if ((type === 'F' && o.hat !== false) || type === 'B') {""")
 tail = tail.replace("function init() {\n  if (inited) return; inited = true;\n  buildTimeline(); bakeMem();",
                     "function init() {\n  if (inited) return; inited = true;\n  buildTimeline(); bakeMem(); hitsInit();")
 import re
