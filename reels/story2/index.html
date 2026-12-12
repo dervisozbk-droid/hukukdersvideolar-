@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/Caveat-600n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/Caveat-600n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/Oswald-500n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/Oswald-500n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/Oswald-700n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/Oswald-700n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/PlayfairDisplay-600i-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600;
+  font-display: block;
+  src: url(assets/fonts/PlayfairDisplay-600i-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/PlayfairDisplay-700n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/PlayfairDisplay-700n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Saira Stencil One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SairaStencilOne-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Saira Stencil One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SairaStencilOne-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sedgwick Ave Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SedgwickAveDisplay-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sedgwick Ave Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SedgwickAveDisplay-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SpecialElite-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Special Elite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/SpecialElite-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tilt Neon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/TiltNeon-400n-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Tilt Neon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(assets/fonts/TiltNeon-400n-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:100%; height:100%; }
+#story { position:absolute; inset:0; width:1080px; height:1920px; display:block; }
+#fontwarm { position:absolute; left:0; top:0; opacity:0.01; font-size:10px; color:#000; }
+#hook { position:absolute; left:120px; width:768px; top:300px; text-align:center; opacity:0;
+  font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:56px; line-height:1.15; color:#f6f1e6;
+  text-shadow:0 4px 30px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.8); }
+#hook .bar { display:block; width:90px; height:3px; margin:22px auto 0; background:#d8b25a; }
+#veil { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(10,6,4,0.55), rgba(0,0,0,0.92)); opacity:0; }
+#title { position:absolute; left:120px; width:768px; top:780px; text-align:center; opacity:0; color:#f5ecdc;
+  font-family:'Playfair Display', serif; font-weight:700; font-size:92px; line-height:1.05; text-shadow:0 0 40px rgba(255,190,120,0.35); }
+#title .rule { display:block; width:0; height:2px; margin:34px auto 0; background:#d8b25a; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="51.5" data-width="1080" data-height="1920">
+  <canvas id="story" width="1080" height="1920"></canvas>
+  <div id="fontwarm"><span style="font-family:Caveat;font-weight:600">ağşİı</span><span style="font-family:'Sedgwick Ave Display'">ağşİı</span><span style="font-family:'Saira Stencil One'">ağşİı</span><span style="font-family:'Playfair Display';font-weight:700">ağşİı</span><span style="font-family:'Playfair Display';font-style:italic;font-weight:600">ağşİı</span><span style="font-family:'Tilt Neon'">ağşİı</span><span style="font-family:Oswald;font-weight:700">ağşİı</span><span style="font-family:Oswald;font-weight:500">ağşİı</span><span style="font-family:'Special Elite'">ağşİı</span></div>
+  <div id="leak1" data-composition-id="leak1" data-composition-src="compositions/leak1.html" data-start="2.9" data-duration="3.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:3"></div>
+  <div id="leak2" data-composition-id="leak2" data-composition-src="compositions/leak2.html" data-start="45.0" data-duration="4.5" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:4"></div>
+  <div id="hook" class="clip" data-start="0" data-duration="2.4" data-track-index="5" style="z-index:8">Seni sokak mı büyüttü?<span class="bar"></span></div>
+  <div id="veil" class="clip" data-start="48.3" data-duration="3.2" data-track-index="6" style="z-index:9"></div>
+  <div id="title" class="clip" data-start="48.6" data-duration="2.9" data-track-index="7" style="z-index:10">Gecenin<br>Bir Vakti<span class="rule"></span></div>
+  <audio id="music" class="clip" src="assets/song.mp3" data-start="0" data-duration="51.5" data-media-start="47.6" data-track-index="10" data-volume="1" data-fade-in="0.2" data-fade-out="2.5"></audio>
+  <audio id="sfx0" class="clip" src="assets/swell.mp3" data-start="24.1" data-duration="1.5" data-track-index="11" data-volume="0.12"></audio>
+  <audio id="sfx1" class="clip" src="assets/swell.mp3" data-start="31.8" data-duration="1.5" data-track-index="11" data-volume="0.12"></audio>
+  <audio id="sfx2" class="clip" src="assets/swell.mp3" data-start="48.4" data-duration="1.5" data-track-index="11" data-volume="0.12"></audio>
+</div>
+<script src="assets/lyrics.js"></script>
+<script src="assets/story.js"></script>
+<script>
+(function(){
+  const cv = document.getElementById('story');
+  const draw = t => STORY.render(cv, t);
+  window.addEventListener('hf-seek', e => draw(e.detail.time));
+  draw(0);
+  if (document.fonts) document.fonts.ready.then(() => draw(0));
+  const tl = gsap.timeline({ paused:true });
+  tl.fromTo('#hook', { opacity:0, y:20, filter:'blur(8px)' }, { opacity:1, y:0, filter:'blur(0px)', duration:0.5, ease:'power2.out' }, 0.1);
+  tl.to('#hook', { opacity:0, y:-12, filter:'blur(6px)', duration:0.4, ease:'power2.in' }, 1.95);
+  tl.fromTo('#veil', { opacity:0 }, { opacity:1, duration:0.9, ease:'sine.inOut' }, 48.3);
+  tl.fromTo('#title', { opacity:0, y:26, filter:'blur(12px)' }, { opacity:1, y:0, filter:'blur(0px)', duration:1.1, ease:'power2.out' }, 48.6);
+  tl.fromTo('#title .rule', { width:0 }, { width:180, duration:0.9, ease:'power2.out' }, 49.0);
+  tl.to('#title', { opacity:0, duration:0.6, ease:'sine.in' }, 50.80);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>
