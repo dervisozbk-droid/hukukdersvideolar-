@@ -1,0 +1,10 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Vergi Hukuku vize</title><link rel="stylesheet" href="fonts.css"><script src="gsap.min.js"></script>
+<style>html,body{margin:0;background:#26201d}#root{position:relative;width:1920px;height:1080px;overflow:hidden}#c{position:absolute;left:0;top:0}.f{position:absolute;opacity:0;font-size:9px}</style></head><body>
+<div id="root" data-composition-id="vergi" data-start="0" data-duration="556.69" data-width="1920" data-height="1080"><canvas id="c" width="1920" height="1080"></canvas><audio id="ses" class="clip" src="ses/mix.m4a" data-start="0" data-duration="556.69" data-track-index="2" data-volume="1"></audio></div>
+<script src="data.js"></script><script src="rig.js"></script><script src="act.js"></script><script src="props.js"></script><script src="stage.js"></script><script src="scenes1.js"></script><script src="scenes2.js"></script><script src="scenes3.js"></script><script src="scenes4.js"></script>
+<script>window.__timelines=window.__timelines||{};C=document.getElementById("c").getContext("2d");
+(window.__hf=window.__hf||{}).buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.fonts=Promise.all(["400 60px Rakkas","800 40px Grandstander","500 40px Grandstander"].flatMap(f=>[document.fonts.load(f,"ğİşı"),document.fonts.load(f,"abc")])).then(()=>{
+ for(let i=0;i<15;i++){try{window["S"+i]&&window["S"+i]()}catch(e){console.error("S"+i+" "+e.stack)}if(!SC[i])SC[i]=[{t:-9,bg:"krem",ac:[]}]}
+ const s={t:0},tl=gsap.timeline({paused:true});tl.to(s,{t:TOTAL,duration:TOTAL,ease:"none",onUpdate(){render(s.t)}});window.__timelines.vergi=tl;render(0);window.READY=true});
+</script></body></html>
